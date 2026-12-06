@@ -1,0 +1,36 @@
+MACHBARKEITSTEST: SHRUB-EDITOR IM BROWSER AUF DER FORCE
+=======================================================
+
+Was passiert: Ein kleines Debian-System mit Chromium wird als Datei (rootfs.img) auf
+die SSD der Force gelegt und nur fuer den Test eingehaengt. Am Force-System selbst
+wird nichts veraendert. Chromium oeffnet shrub.audio/editor ohne Fenster, schaltet
+Ton und MIDI ein, ein Test-Arpeggio spielt 60 Sekunden, der Ton wird als WAV
+aufgenommen und CPU/RAM werden mitgeschrieben.
+
+Voraussetzungen: Force im WLAN mit Internet, SSH als root (192.168.178.54), WinSCP.
+
+1. Kopieren (WinSCP)
+   - Auf der Force den Ordner /media/Volume/fbt anlegen.
+   - Hineinkopieren: rootfs.img.gz und force_test.sh
+     (rootfs.img.gz NICHT am PC entpacken - das macht das Skript.)
+
+2. Force vorbereiten
+   - Ein Projekt laden, das ein paar Spuren abspielt, und Play druecken.
+     So sehen wir, ob die Force-Software neben Chromium noch sauber laeuft.
+   - Lautstaerke runter: Es koennte kurz knacken, falls die Force ueberlastet.
+
+3. Test starten (PowerShell am PC)
+     ssh root@192.168.178.54
+     sh /media/Volume/fbt/force_test.sh 60
+   Beim ersten Mal wird zuerst rootfs.img entpackt (einige Minuten).
+   Danach dauert der Test gut 1,5 Minuten. Am Ende steht ein URTEIL.
+
+   Waehrend des Tests: hoerst du die Force-Wiedergabe stottern? Merk es dir.
+
+4. Ergebnis holen
+   - Ordner /media/Volume/fbt/ergebnis per WinSCP auf den PC ziehen, zippen und
+     mir schicken. Drin: log.txt, ergebnis.txt, stats.csv, shrub.wav, Bildschirmfotos.
+
+Aufraeumen: einfach den Ordner /media/Volume/fbt loeschen. Sonst bleibt nichts zurueck.
+Falls ein Test haengt: Strg+C, dann das Skript nochmal starten (es raeumt zuerst auf)
+oder die Force neu starten.
