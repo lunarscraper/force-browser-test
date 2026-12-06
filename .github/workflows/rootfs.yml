@@ -1,0 +1,22 @@
+name: rootfs
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Werkzeuge
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y mmdebstrap qemu-user-static binfmt-support e2fsprogs pigz
+      - name: Debian armhf mit Chromium bauen
+        run: sudo bash ./build_rootfs.sh || sudo SUITE=trixie bash ./build_rootfs.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: force-browser-test
+          path: out/
+          compression-level: 0
