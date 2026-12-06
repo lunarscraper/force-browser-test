@@ -12,7 +12,7 @@ jobs:
       - name: Werkzeuge
         run: |
           sudo apt-get update
-          sudo apt-get install -y mmdebstrap qemu-user-static binfmt-support e2fsprogs pigz
+          sudo apt-get install -y mmdebstrap qemu-user-static binfmt-support e2fsprogs pigz debian-archive-keyring
       - name: Debian armhf mit Chromium bauen
         run: sudo bash ./build_rootfs.sh || sudo SUITE=trixie bash ./build_rootfs.sh
       - uses: actions/upload-artifact@v4
