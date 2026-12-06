@@ -7,7 +7,9 @@ ROOT=$HERE/work/root
 OUT=$HERE/out
 rm -rf "$HERE/work" "$OUT"; mkdir -p "$HERE/work" "$OUT"
 PKGS=chromium,pulseaudio,pulseaudio-utils,python3,python3-websocket,python3-rtmidi,alsa-utils,procps,ca-certificates,fonts-dejavu-core
-mmdebstrap --arch=armhf --variant=apt --include="$PKGS" \
+KEYRING=/usr/share/keyrings/debian-archive-keyring.gpg
+[ -f "$KEYRING" ] || { echo "debian-archive-keyring fehlt"; exit 1; }
+mmdebstrap --arch=armhf --variant=apt --include="$PKGS" --keyring="$KEYRING" \
   --customize-hook='rm -rf "$1"/var/cache/apt/archives/*.deb "$1"/var/lib/apt/lists/*' \
   "$SUITE" "$ROOT" \
   "deb http://deb.debian.org/debian $SUITE main" \
